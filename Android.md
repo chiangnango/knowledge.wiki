@@ -1,8 +1,8 @@
-[Unit Test]
+## Unit Test
 ### 1. Failed to verify function's invoke() on Robolectric 4.3
 https://github.com/robolectric/robolectric/issues/5076
 
-We can use workaround to fix it:
+Workaround to fix it:
 ```Kotlin
 private interface NoParamReturnUnit : () -> Unit
 
@@ -11,9 +11,34 @@ val clickL: NoParamReturnUnit = mock()
 verify(clickL).invoke()
 ```
 
-[UI Test]
+## UI Test
+### 1. IdlingResource with RxJava
+https://github.com/ReactiveX/RxAndroid/issues/149
 
-[Build]
+If already use RxJava to handle async tasks, just do it in `@Before`, then don't need pollute source code.
+```Kotlin
+class RxEspressoScheduleHandler : Function<Runnable, Runnable> {
+
+    val idlingResource = CountingIdlingResource("RxIdlingResource")
+
+    override fun apply(runnable: Runnable): Runnable {
+        return Runnable {
+            idlingResource.increment()
+            try {
+                runnable.run()
+            } finally {
+                idlingResource.decrement()
+            }
+        }
+    }
+}
+
+val rxEspressoScheduleHandler = RxEspressoScheduleHandler()
+RxJavaPlugins.setScheduleHandler(rxEspressoScheduleHandler)
+IdlingRegistry.getInstance().register(rxEspressoScheduleHandler.idlingResource)
+```
+
+##Build
 ### 1. Modularize code to improve build time.
 
 https://developer.android.com/studio/build/optimize-your-build#create_libraries
