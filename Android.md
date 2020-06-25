@@ -38,7 +38,7 @@ RxJavaPlugins.setScheduleHandler(rxEspressoScheduleHandler)
 IdlingRegistry.getInstance().register(rxEspressoScheduleHandler.idlingResource)
 ```
 
-##Build
+## Build
 ### 1. Modularize code to improve build time.
 
 https://developer.android.com/studio/build/optimize-your-build#create_libraries
