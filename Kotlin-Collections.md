@@ -11,6 +11,7 @@ public inline fun buildString(capacity: Int, builderAction: StringBuilder.() -> 
     return StringBuilder(capacity).apply(builderAction).toString()
 }
 
+// buildString
 val result = buildString {
     append("abc")
     append("def")
